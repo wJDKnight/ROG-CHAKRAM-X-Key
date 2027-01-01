@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# 编译产物（由 install.sh 用 swiftc 生成）
+bin/
+*.dSYM/
+*.o
+*.swiftmodule
+.build/
+
+# 日志
+*.log
+
+# 编辑器 / 工具本地配置
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json

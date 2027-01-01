@@ -1,0 +1,17 @@
+{
+  "device": {
+    "note": "ROG Chakram X。productIDs 依次是：蓝牙 0x1A1C、USB 有线 0x1A18、2.4G 接收器 0x1A1A（JSON 只能写十进制）",
+    "vendorID": 2821,
+    "productIDs": [6684, 6680, 6682]
+  },
+  "deviceFilter": true,
+  "allowUnknownMouseButtons": true,
+  "mappings": [
+    {"from": "button5", "to": "cmd+c"},
+    {"from": "button4", "to": "cmd+v"},
+    {"from": "up", "to": "ctrl+option+8"},
+    {"from": "down", "to": "ctrl+option+9"},
+    {"from": "left", "to": "ctrl+option+6"},
+    {"from": "right", "to": "ctrl+option+7"}
+  ]
+}
