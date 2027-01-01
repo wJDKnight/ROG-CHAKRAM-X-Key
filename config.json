@@ -12,6 +12,8 @@
     {"from": "up", "to": "ctrl+option+8"},
     {"from": "down", "to": "ctrl+option+9"},
     {"from": "left", "to": "ctrl+option+6"},
-    {"from": "right", "to": "ctrl+option+7"}
+    {"from": "right", "to": "ctrl+option+7"},
+    {"from": "f13", "to": "ctrl+option+/"},
+    {"from": "f14", "to": "ctrl+option+."}
   ]
 }
