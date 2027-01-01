@@ -17,8 +17,8 @@
 ```
 
 - **from**：鼠标发出的信号。
-  - `button3`（中键）、`button4`、`button5`（两个侧键）……是鼠标直接发出的鼠标键，不需要在 Windows 里做任何设置。
-  - 其他按键（摇杆四个方向等）要先在 Armoury Crate 里各设成一个键盘键并存进板载，这里就写那个键名，也可以带修饰键，如 `ctrl+alt+f1`。
+  - `button3`（中键）、`button4`、`button5`（侧键 A、B）……是鼠标直接发出的鼠标键，不需要做任何设置。
+  - 其他按键要先在鼠标板载里各设成一个键盘键，这里就写那个键名，也可以带修饰键，如 `ctrl+alt+f1`。侧键 C、D 已经用下面的 `rogboard` 写成了 `f13`、`f14`；摇杆四个方向要在 Armoury Crate 里设。
   - 不确定某个按键发的是什么，用下面的 `sniff` 看。
 - **to**：要触发的快捷键。只写修饰键（如 `cmd`）表示按住这个鼠标键时当 ⌘ 用，可以配合点击、滚轮。
 - **repeat**：按住时是否连发，默认不连发。
@@ -37,6 +37,20 @@ tail ~/Library/Logs/rogmap.log   # 看运行日志
 ./install.sh            # 编译并安装为登录自启
 ./uninstall.sh          # 停止并取消自启
 ```
+
+## 板载改键（rogboard）
+
+鼠标自己存着每个按键的功能（板载配置）。`rogboard` 直接读写它，不需要 Windows 上的 Armoury Crate。鼠标要用 USB 线或 2.4G 接收器连接：蓝牙下鼠标不提供配置通道。写进去的设置存在鼠标里，换回蓝牙照样生效。
+
+```bash
+./bin/rogboard dump            # 读出当前板载配置档里每个按键的功能
+./bin/rogboard set sidec f13   # 把侧键 C 改成键盘键 F13 并存进板载
+```
+
+- 按键：`sidea`–`sided`（四个侧键）、`right` `middle` `dpi` `wheelup` `wheeldown`。
+- 功能：上面的键名、`button4`、`button5`、`off`（禁用），或 `dump` 里方括号中的原始值。
+- 每次改写前的原值记在 `rogboard.log`，照着用 `set` 写回去就能还原。
+- 只改当前板载配置档。摇杆方向的设置不在这张表里，`rogboard` 改不了。
 
 ## 权限
 

@@ -17,6 +17,12 @@ if [ ! -x "$DIR/bin/rogmap" ] || [ "$DIR/rogmap.swift" -nt "$DIR/bin/rogmap" ]; 
   REBUILT=1
 fi
 
+# rogboard（板载改键工具）不需要任何系统授权，源码更新了就直接重新编译。
+if [ ! -x "$DIR/bin/rogboard" ] || [ "$DIR/rogboard.swift" -nt "$DIR/bin/rogboard" ]; then
+  echo "编译 rogboard…"
+  swiftc -O -swift-version 5 -o "$DIR/bin/rogboard" "$DIR/rogboard.swift"
+fi
+
 "$DIR/bin/rogmap" check --config "$DIR/config.json"
 
 cat > "$PLIST" <<EOF
